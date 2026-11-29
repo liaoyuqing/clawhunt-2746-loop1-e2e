@@ -1,0 +1,7 @@
+# Normalise line endings so the repository is byte-identical everywhere.
+# Windows checkouts keep LF in the object store; the suite never depends on CRLF.
+* text=auto eol=lf
+
+*.png binary
+*.zip binary
+*.db binary

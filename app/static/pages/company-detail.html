@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>工作台 · 会员企业详情</title>
+  <link rel="stylesheet" href="/static/assets/app.css" />
+</head>
+<body data-testid="company-detail-page">
+  <header class="td-nav">
+    <h1>会员空间工作台 · 企业详情</h1>
+    <a href="/crm/companies" data-testid="back-to-list-link">返回列表</a>
+  </header>
+  <main class="td-main">
+    <section class="td-card">
+      <h2 data-testid="company-detail-name" id="company-detail-name"></h2>
+      <dl class="td-fields" style="display:grid;grid-template-columns:160px 1fr;gap:8px 12px;margin:0">
+        <dt class="td-hint">企业 ID</dt><dd data-testid="company-detail-id" id="company-detail-id" style="margin:0"></dd>
+        <dt class="td-hint">统一社会信用代码</dt><dd data-testid="company-detail-credit-code" id="company-detail-credit-code" style="margin:0"></dd>
+        <dt class="td-hint">产业方向</dt><dd data-testid="company-detail-industry" id="company-detail-industry" style="margin:0"></dd>
+        <dt class="td-hint">会籍档位</dt><dd data-testid="company-detail-tier" id="company-detail-tier" style="margin:0"></dd>
+        <dt class="td-hint">入驻楼层</dt><dd data-testid="company-detail-floor" id="company-detail-floor" style="margin:0"></dd>
+        <dt class="td-hint">创建人</dt><dd data-testid="company-detail-created-by" id="company-detail-created-by" style="margin:0"></dd>
+        <dt class="td-hint">联系人数量</dt><dd data-testid="company-detail-contact-count" id="company-detail-contact-count" style="margin:0"></dd>
+      </dl>
+    </section>
+    <section class="td-card">
+      <h2>联系人（<span data-testid="contact-total-count" id="contact-total-count">0</span>）</h2>
+      <table class="td-table">
+        <thead>
+          <tr><th>姓名</th><th>职务</th><th>联系电话</th><th>决策人</th></tr>
+        </thead>
+        <tbody data-testid="contact-table-body" id="contact-table-body"></tbody>
+      </table>
+      <p class="td-empty" data-testid="contact-list-empty" id="contact-list-empty" hidden>暂无联系人</p>
+    </section>
+    <section class="td-card" style="max-width: 520px">
+      <h2>添加联系人</h2>
+      <form id="contact-form" data-testid="contact-form" novalidate>
+        <div class="td-field" data-field="name">
+          <label for="contact-name">姓名</label>
+          <input id="contact-name" data-testid="contact-name-input" name="name" />
+          <span class="td-error" data-testid="contact-name-error"></span>
+        </div>
+        <div class="td-field" data-field="title">
+          <label for="contact-title">职务</label>
+          <input id="contact-title" data-testid="contact-title-input" name="title" />
+          <span class="td-error" data-testid="contact-title-error"></span>
+        </div>
+        <div class="td-field" data-field="phone">
+          <label for="contact-phone">联系电话</label>
+          <input id="contact-phone" data-testid="contact-phone-input" name="phone" />
+          <span class="td-error" data-testid="contact-phone-error"></span>
+        </div>
+        <div class="td-field" data-field="decision_maker">
+          <label style="display:flex;gap:8px;align-items:center;color:inherit">
+            <input type="checkbox" id="contact-decision-maker" data-testid="contact-decision-maker-checkbox" name="decision_maker" style="height:16px;width:16px" />
+            设为决策人
+          </label>
+          <span class="td-error" data-testid="contact-decision-maker-error"></span>
+        </div>
+        <div class="td-toolbar">
+          <button class="primary" type="submit" data-testid="contact-submit-button">添加联系人</button>
+          <span class="td-error" data-testid="contact-form-error" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="/static/assets/api.js"></script>
+  <script>
+    var TIER_LABEL = {
+      basic: "基础会籍",
+      standard: "标准会籍",
+      premium: "高级会籍",
+      platinum: "铂金会籍"
+    };
+    var CONTACT_FIELD_OF = {
+      name: "contact-name-error",
+      title: "contact-title-error",
+      phone: "contact-phone-error",
+      decision_maker: "contact-decision-maker-error"
+    };
+    var companyId = window.location.pathname.split("/").filter(Boolean).pop();
+
+    function renderContacts(rows) {
+      var body = document.getElementById("contact-table-body");
+      body.innerHTML = "";
+      rows.forEach(function (row) {
+        var tr = document.createElement("tr");
+        tr.setAttribute("data-testid", "contact-row");
+        tr.setAttribute("data-contact-id", row.id);
+        tr.setAttribute("data-contact-name", row.name);
+        tr.setAttribute("data-decision-maker", row.decision_maker ? "true" : "false");
+        [row.name, row.title, row.phone].forEach(function (value) {
+          var td = document.createElement("td");
+          td.textContent = value || "";
+          tr.appendChild(td);
+        });
+        var flagCell = document.createElement("td");
+        var badge = document.createElement("span");
+        badge.className = row.decision_maker ? "td-tag" : "td-tag muted";
+        badge.setAttribute("data-testid", "contact-decision-badge");
+        badge.textContent = row.decision_maker ? "决策人" : "普通联系人";
+        flagCell.appendChild(badge);
+        tr.appendChild(flagCell);
+        body.appendChild(tr);
+      });
+      document.getElementById("contact-list-empty").hidden = rows.length > 0;
+    }
+
+    async function load() {
+      var data = await CRM.request("/api/crm/companies/" + companyId);
+      CRM.setText(document.getElementById("company-detail-name"), data.name);
+      CRM.setText(document.getElementById("company-detail-id"), data.id);
+      CRM.setText(document.getElementById("company-detail-credit-code"), data.credit_code);
+      CRM.setText(document.getElementById("company-detail-industry"), data.industry_direction);
+      CRM.setText(document.getElementById("company-detail-tier"), TIER_LABEL[data.membership_tier] || data.membership_tier);
+      CRM.setText(document.getElementById("company-detail-floor"), data.floor);
+      CRM.setText(document.getElementById("company-detail-created-by"), data.created_by);
+      CRM.setText(document.getElementById("company-detail-contact-count"), data.contact_count);
+      CRM.setText(document.getElementById("contact-total-count"), (data.contacts || []).length);
+      renderContacts(data.contacts || []);
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var form = event.currentTarget;
+      Object.keys(CONTACT_FIELD_OF).forEach(function (field) {
+        var slot = CRM.byTestId(CONTACT_FIELD_OF[field]);
+        slot.textContent = "";
+        if (slot.closest(".td-field")) { slot.closest(".td-field").classList.remove("invalid"); }
+      });
+      CRM.setText(CRM.byTestId("contact-form-error"), "");
+      try {
+        await CRM.request("/api/crm/companies/" + companyId + "/contacts", {
+          method: "POST",
+          body: {
+            name: form.name.value.trim(),
+            title: form.title.value.trim(),
+            phone: form.phone.value.trim(),
+            decision_maker: form.decision_maker.checked
+          }
+        });
+        form.reset();
+        await load();
+      } catch (error) {
+        var errors = CRM.fieldErrors(error);
+        errors.forEach(function (item) {
+          var testid = CONTACT_FIELD_OF[item.field];
+          if (!testid) { return; }
+          var slot = CRM.byTestId(testid);
+          slot.textContent = item.message;
+          if (slot.closest(".td-field")) { slot.closest(".td-field").classList.add("invalid"); }
+        });
+        if (!errors.length) {
+          CRM.setText(CRM.byTestId("contact-form-error"), "保存失败，请稍后重试");
+        }
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>

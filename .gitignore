@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# 本地运行痕迹；证据目录（截图 / trace / 日志）要随仓库一起交付，不忽略
+artifacts/
+artifacts-*/
+*.db
+*.sqlite3
+.env

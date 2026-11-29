@@ -1,0 +1,17 @@
+..............................................................           [100%]
+============================ slowest 10 durations =============================
+3.17s setup    tests/e2e/test_loop1_company_create.py::test_loop1_company_create_round1[chromium]
+1.84s setup    tests/api/test_crm_stub_api.py::test_login_rejects_wrong_password
+1.71s teardown tests/meta/test_testid_contract.py::test_contract_has_no_duplicates
+1.38s call     tests/e2e/test_loop1_company_create.py::test_loop1_company_create_round3[chromium]
+1.38s call     tests/e2e/test_loop1_company_create.py::test_loop1_company_create_round1[chromium]
+1.34s call     tests/e2e/test_loop1_company_create.py::test_loop1_company_create_round2[chromium]
+1.17s call     tests/e2e/test_loop1_company_create.py::test_negative_credit_code_required_keeps_total[chromium]
+1.09s call     tests/e2e/test_loop1_company_create.py::test_contact_phone_and_second_decision_maker_rejected[chromium]
+1.06s call     tests/e2e/test_loop1_company_create.py::test_refresh_keeps_contacts[chromium]
+0.98s call     tests/e2e/test_loop1_company_create.py::test_contacts_two_with_single_decision_maker[chromium]
+62 passed in 41.21s
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

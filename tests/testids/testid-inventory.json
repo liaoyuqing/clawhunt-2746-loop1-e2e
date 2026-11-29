@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "scripts/audit_testids.py",
+  "principle": "Every element the loop-1 scenario drives is located by data-testid; this inventory is the single source of truth for both the suite and the front-end owner.",
+  "pages": [
+    {
+      "page": "/crm/login",
+      "elements": [
+        {
+          "testid": "login-page",
+          "element": "登录页根容器",
+          "purpose": "等待登录页渲染完成",
+          "present": true
+        },
+        {
+          "testid": "login-form",
+          "element": "登录表单",
+          "purpose": "提交登录",
+          "present": true
+        },
+        {
+          "testid": "login-employee-no",
+          "element": "工号输入框",
+          "purpose": "填写会员经理工号",
+          "present": true
+        },
+        {
+          "testid": "login-password",
+          "element": "密码输入框",
+          "purpose": "填写会员经理密码",
+          "present": true
+        },
+        {
+          "testid": "login-submit",
+          "element": "登录按钮",
+          "purpose": "提交登录表单",
+          "present": true
+        },
+        {
+          "testid": "login-error",
+          "element": "登录错误提示",
+          "purpose": "断言错误凭据被拒绝",
+          "present": true
+        },
+        {
+          "testid": "login-captcha-input",
+          "element": "图形验证码输入框",
+          "purpose": "真实环境登录需验证码，桩环境未提供",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "需求未要求验证码，桩环境不实现，真实环境接入前需补"
+        }
+      ]
+    },
+    {
+      "page": "/crm/companies",
+      "elements": [
+        {
+          "testid": "companies-page",
+          "element": "企业列表页根容器",
+          "purpose": "等待列表页渲染完成",
+          "present": true
+        },
+        {
+          "testid": "current-user",
+          "element": "当前登录员工姓名",
+          "purpose": "确认登录态对应当前员工",
+          "present": true
+        },
+        {
+          "testid": "company-search-input",
+          "element": "名称搜索框",
+          "purpose": "按企业名称搜索",
+          "present": true
+        },
+        {
+          "testid": "company-search-submit",
+          "element": "搜索按钮",
+          "purpose": "触发搜索",
+          "present": true
+        },
+        {
+          "testid": "company-create-button",
+          "element": "新建企业按钮",
+          "purpose": "进入新建表单",
+          "present": true
+        },
+        {
+          "testid": "company-total-count",
+          "element": "企业总数计数器",
+          "purpose": "AC2 断言企业总数不变",
+          "present": true
+        },
+        {
+          "testid": "company-table-body",
+          "element": "企业列表表体",
+          "purpose": "承载列表行",
+          "present": true
+        },
+        {
+          "testid": "company-row",
+          "element": "企业列表行",
+          "purpose": "断言搜索结果行数",
+          "present": true
+        },
+        {
+          "testid": "company-row-name",
+          "element": "行内企业名称单元格",
+          "purpose": "断言搜索结果行的企业名称文本",
+          "present": true
+        },
+        {
+          "testid": "company-row-detail-link",
+          "element": "行内详情链接",
+          "purpose": "从列表进入详情",
+          "present": true
+        },
+        {
+          "testid": "company-list-empty",
+          "element": "列表空态",
+          "purpose": "断言无匹配结果",
+          "present": true
+        },
+        {
+          "testid": "company-row-edit-button",
+          "element": "行内编辑按钮",
+          "purpose": "编辑企业信息，闭环一不覆盖",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "本单范围只含新建，编辑入口在后续闭环用例中覆盖"
+        },
+        {
+          "testid": "company-pagination",
+          "element": "列表分页器",
+          "purpose": "翻页，企业数超过一页时需要",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "桩环境固定 page_size=50，分页控件尚未实现"
+        },
+        {
+          "testid": "company-tier-filter",
+          "element": "会籍档位筛选器",
+          "purpose": "按档位筛选列表",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "需求范围外，未在闭环一步骤中出现"
+        }
+      ]
+    },
+    {
+      "page": "/crm/companies/new",
+      "elements": [
+        {
+          "testid": "company-create-page",
+          "element": "新建企业页根容器",
+          "purpose": "断言仍停留在新建页",
+          "present": true
+        },
+        {
+          "testid": "company-form",
+          "element": "新建企业表单",
+          "purpose": "表单整体可见性",
+          "present": true
+        },
+        {
+          "testid": "company-name-input",
+          "element": "企业名称输入框",
+          "purpose": "填写企业名称",
+          "present": true
+        },
+        {
+          "testid": "company-name-error",
+          "element": "企业名称错误提示",
+          "purpose": "断言必填提示",
+          "present": true
+        },
+        {
+          "testid": "company-credit-code-input",
+          "element": "统一社会信用代码输入框",
+          "purpose": "填写信用代码",
+          "present": true
+        },
+        {
+          "testid": "company-credit-code-error",
+          "element": "信用代码错误提示",
+          "purpose": "AC2 断言必填提示可见",
+          "present": true
+        },
+        {
+          "testid": "company-industry-select",
+          "element": "产业方向下拉框",
+          "purpose": "选择产业方向",
+          "present": true
+        },
+        {
+          "testid": "company-industry-error",
+          "element": "产业方向错误提示",
+          "purpose": "断言必填提示",
+          "present": true
+        },
+        {
+          "testid": "company-tier-select",
+          "element": "会籍档位下拉框",
+          "purpose": "选择会籍档位",
+          "present": true
+        },
+        {
+          "testid": "company-tier-error",
+          "element": "会籍档位错误提示",
+          "purpose": "断言必填提示",
+          "present": true
+        },
+        {
+          "testid": "company-floor-input",
+          "element": "入驻楼层输入框",
+          "purpose": "填写入驻楼层",
+          "present": true
+        },
+        {
+          "testid": "company-floor-error",
+          "element": "入驻楼层错误提示",
+          "purpose": "断言必填提示",
+          "present": true
+        },
+        {
+          "testid": "company-submit-button",
+          "element": "保存按钮",
+          "purpose": "提交新建表单",
+          "present": true
+        },
+        {
+          "testid": "company-cancel-button",
+          "element": "取消按钮",
+          "purpose": "放弃新建",
+          "present": true
+        },
+        {
+          "testid": "company-form-error",
+          "element": "表单级错误提示",
+          "purpose": "承载非字段级错误",
+          "present": true
+        },
+        {
+          "testid": "company-toast-message",
+          "element": "全局轻提示",
+          "purpose": "保存成功/失败的全局反馈",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "AC2 要求断言字段级错误节点而非一闪而过的 toast，故桩环境未实现 toast"
+        }
+      ]
+    },
+    {
+      "page": "/crm/companies/{id}",
+      "elements": [
+        {
+          "testid": "company-detail-page",
+          "element": "企业详情页根容器",
+          "purpose": "等待详情页渲染",
+          "present": true
+        },
+        {
+          "testid": "company-detail-name",
+          "element": "详情页企业名称",
+          "purpose": "断言名称与输入一致",
+          "present": true
+        },
+        {
+          "testid": "company-detail-id",
+          "element": "详情页企业 ID",
+          "purpose": "断言详情与接口指向同一实体",
+          "present": true
+        },
+        {
+          "testid": "company-detail-credit-code",
+          "element": "详情页信用代码",
+          "purpose": "断言字段与输入一致",
+          "present": true
+        },
+        {
+          "testid": "company-detail-industry",
+          "element": "详情页产业方向",
+          "purpose": "断言字段与输入一致",
+          "present": true
+        },
+        {
+          "testid": "company-detail-tier",
+          "element": "详情页会籍档位",
+          "purpose": "断言字段与输入一致",
+          "present": true
+        },
+        {
+          "testid": "company-detail-floor",
+          "element": "详情页入驻楼层",
+          "purpose": "断言字段与输入一致",
+          "present": true
+        },
+        {
+          "testid": "company-detail-created-by",
+          "element": "详情页创建人",
+          "purpose": "对照 AC3 的 created_by",
+          "present": true
+        },
+        {
+          "testid": "company-detail-contact-count",
+          "element": "详情页联系人数",
+          "purpose": "断言联系人数为 2",
+          "present": true
+        },
+        {
+          "testid": "contact-total-count",
+          "element": "联系人区块计数",
+          "purpose": "添加后断言 +1",
+          "present": true
+        },
+        {
+          "testid": "contact-table-body",
+          "element": "联系人表体",
+          "purpose": "承载联系人行",
+          "present": true
+        },
+        {
+          "testid": "contact-row",
+          "element": "联系人行",
+          "purpose": "断言联系人数为 2",
+          "present": true
+        },
+        {
+          "testid": "contact-decision-badge",
+          "element": "决策人标记",
+          "purpose": "断言决策人标记正确",
+          "present": true
+        },
+        {
+          "testid": "contact-list-empty",
+          "element": "联系人空态",
+          "purpose": "断言暂无联系人",
+          "present": true
+        },
+        {
+          "testid": "contact-form",
+          "element": "添加联系人表单",
+          "purpose": "提交联系人",
+          "present": true
+        },
+        {
+          "testid": "contact-name-input",
+          "element": "联系人姓名输入框",
+          "purpose": "填写姓名",
+          "present": true
+        },
+        {
+          "testid": "contact-name-error",
+          "element": "联系人姓名错误提示",
+          "purpose": "断言必填提示",
+          "present": true
+        },
+        {
+          "testid": "contact-title-input",
+          "element": "联系人职务输入框",
+          "purpose": "填写职务",
+          "present": true
+        },
+        {
+          "testid": "contact-title-error",
+          "element": "联系人职务错误提示",
+          "purpose": "断言必填提示",
+          "present": true
+        },
+        {
+          "testid": "contact-phone-input",
+          "element": "联系人电话输入框",
+          "purpose": "填写电话",
+          "present": true
+        },
+        {
+          "testid": "contact-phone-error",
+          "element": "联系人电话错误提示",
+          "purpose": "断言号码格式提示",
+          "present": true
+        },
+        {
+          "testid": "contact-decision-maker-checkbox",
+          "element": "决策人勾选框",
+          "purpose": "勾选决策人",
+          "present": true
+        },
+        {
+          "testid": "contact-decision-maker-error",
+          "element": "决策人错误提示",
+          "purpose": "断言只能有一名决策人",
+          "present": true
+        },
+        {
+          "testid": "contact-submit-button",
+          "element": "添加联系人按钮",
+          "purpose": "提交联系人",
+          "present": true
+        },
+        {
+          "testid": "contact-form-error",
+          "element": "联系人表单级错误提示",
+          "purpose": "承载非字段级错误",
+          "present": true
+        },
+        {
+          "testid": "contact-edit-button",
+          "element": "联系人编辑按钮",
+          "purpose": "编辑联系人，闭环一不覆盖",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "本单只含新增，编辑在后续闭环用例覆盖"
+        },
+        {
+          "testid": "contact-delete-button",
+          "element": "联系人删除按钮",
+          "purpose": "删除联系人",
+          "present": false,
+          "owner": "前端负责人",
+          "reason": "本单只含新增，删除在后续闭环用例覆盖"
+        },
+        {
+          "testid": "back-to-list-link",
+          "element": "返回列表链接",
+          "purpose": "回到列表页",
+          "present": true
+        }
+      ]
+    }
+  ]
+}

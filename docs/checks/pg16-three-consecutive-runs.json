@@ -1,0 +1,49 @@
+{
+  "command": "pytest -q",
+  "backend": "postgresql+psycopg (database=crm_e2e_test_2746abc)",
+  "backend_facts": {
+    "total_cases": 62,
+    "database_backed_cases": 42,
+    "database_backed_dirs": [
+      "tests/e2e",
+      "tests/api"
+    ],
+    "static_cases": 20,
+    "static_dirs": [
+      "tests/meta"
+    ],
+    "note": "database-backed cases read and write rows through the stub, so they exercise whatever engine CRM_E2E_TEST_DATABASE_URL names; the static cases inspect source files and cannot tell the backends apart"
+  },
+  "runs_requested": 3,
+  "runs_completed": 3,
+  "all_green": true,
+  "runs": [
+    {
+      "run": 1,
+      "exit_code": 0,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 43.94,
+      "log": "docs/checks/pg16-run-1.log"
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 43.98,
+      "log": "docs/checks/pg16-run-2.log"
+    },
+    {
+      "run": 3,
+      "exit_code": 0,
+      "passed": 62,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 43.81,
+      "log": "docs/checks/pg16-run-3.log"
+    }
+  ]
+}

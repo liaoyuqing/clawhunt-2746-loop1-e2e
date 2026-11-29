@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>工作台 · 会员企业</title>
+  <link rel="stylesheet" href="/static/assets/app.css" />
+</head>
+<body data-testid="companies-page">
+  <header class="td-nav">
+    <h1>会员空间工作台</h1>
+    <span class="td-hint" data-testid="current-user" id="current-user"></span>
+  </header>
+  <main class="td-main">
+    <section class="td-card">
+      <h2>会员企业</h2>
+      <div class="td-toolbar">
+        <input data-testid="company-search-input" id="company-search-input" placeholder="按企业名称搜索" />
+        <button data-testid="company-search-submit" id="company-search-submit">搜索</button>
+        <button class="primary" data-testid="company-create-button" id="company-create-button">新建企业</button>
+        <span class="td-hint">当前企业总数：<b data-testid="company-total-count" id="company-total-count">0</b></span>
+      </div>
+      <table class="td-table">
+        <thead>
+          <tr>
+            <th>企业名称</th>
+            <th>统一社会信用代码</th>
+            <th>产业方向</th>
+            <th>会籍档位</th>
+            <th>入驻楼层</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody data-testid="company-table-body" id="company-table-body"></tbody>
+      </table>
+      <p class="td-empty" data-testid="company-list-empty" id="company-list-empty" hidden>没有找到企业</p>
+    </section>
+  </main>
+  <footer class="td-footer">示例数据均为虚构，仅用于端到端用例。</footer>
+  <script src="/static/assets/api.js"></script>
+  <script>
+    var TIER_LABEL = {
+      basic: "基础会籍",
+      standard: "标准会籍",
+      premium: "高级会籍",
+      platinum: "铂金会籍"
+    };
+
+    function render(rows) {
+      var body = document.getElementById("company-table-body");
+      body.innerHTML = "";
+      rows.forEach(function (row) {
+        var tr = document.createElement("tr");
+        tr.setAttribute("data-testid", "company-row");
+        tr.setAttribute("data-company-id", row.id);
+        tr.setAttribute("data-row-name", row.name);
+        [row.name, row.credit_code, row.industry_direction, TIER_LABEL[row.membership_tier] || row.membership_tier, row.floor]
+          .forEach(function (value, index) {
+            var td = document.createElement("td");
+            if (index === 0) {
+              td.setAttribute("data-testid", "company-row-name");
+            }
+            td.textContent = value;
+            tr.appendChild(td);
+          });
+        var actions = document.createElement("td");
+        var link = document.createElement("a");
+        link.href = "/crm/companies/" + row.id;
+        link.setAttribute("data-testid", "company-row-detail-link");
+        link.textContent = "详情";
+        actions.appendChild(link);
+        tr.appendChild(actions);
+        body.appendChild(tr);
+      });
+      document.getElementById("company-list-empty").hidden = rows.length > 0;
+    }
+
+    async function load() {
+      var keyword = document.getElementById("company-search-input").value.trim();
+      var url = "/api/crm/companies?page=1&page_size=50" + (keyword ? "&q=" + encodeURIComponent(keyword) : "");
+      var data = await CRM.request(url);
+      CRM.setText(document.getElementById("company-total-count"), data.total);
+      render(data.items);
+    }
+
+    document.getElementById("company-search-submit").addEventListener("click", load);
+    document.getElementById("company-search-input").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") { load(); }
+    });
+    document.getElementById("company-create-button").addEventListener("click", function () {
+      window.location.assign("/crm/companies/new");
+    });
+    CRM.request("/api/auth/me").then(function (user) {
+      // byTestId, not getElementById: the span carries the test id and no id
+      // attribute, and the earlier version silently wrote to null.
+      CRM.setText(CRM.byTestId("current-user"), user.name);
+    });
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>会员空间工作台 · 登录</title>
+  <link rel="stylesheet" href="/static/assets/app.css" />
+</head>
+<body data-testid="login-page">
+  <header class="td-nav"><h1>会员空间工作台（测试桩）</h1></header>
+  <main class="td-main">
+    <section class="td-card" style="max-width: 420px">
+      <h2>员工登录</h2>
+      <form data-testid="login-form" id="login-form">
+        <div class="td-field">
+          <label for="employee_no">工号</label>
+          <input id="employee_no" name="employee_no" data-testid="login-employee-no" autocomplete="username" />
+        </div>
+        <div class="td-field">
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" data-testid="login-password" autocomplete="current-password" />
+        </div>
+        <div class="td-field">
+          <span class="td-error" data-testid="login-error" aria-live="polite"></span>
+        </div>
+        <button class="primary" type="submit" data-testid="login-submit">登录</button>
+      </form>
+    </section>
+  </main>
+  <script src="/static/assets/api.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var form = event.currentTarget;
+      var target = CRM.query("next") || "/crm/companies";
+      CRM.setText(CRM.byTestId("login-error"), "");
+      try {
+        await CRM.request("/api/auth/login", {
+          method: "POST",
+          body: {
+            employee_no: form.employee_no.value,
+            password: form.password.value
+          }
+        });
+        window.location.assign(target);
+      } catch (error) {
+        CRM.setText(CRM.byTestId("login-error"), "工号或密码不正确");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>工作台 · 新建会员企业</title>
+  <link rel="stylesheet" href="/static/assets/app.css" />
+</head>
+<body data-testid="company-create-page">
+  <header class="td-nav"><h1>会员空间工作台 · 新建企业</h1></header>
+  <main class="td-main">
+    <section class="td-card" style="max-width: 520px">
+      <h2>企业信息</h2>
+      <form id="company-form" data-testid="company-form" novalidate>
+        <div class="td-field" data-field="name" id="field-name">
+          <label for="company-name">企业名称</label>
+          <input id="company-name" data-testid="company-name-input" name="name" />
+          <span class="td-error" data-testid="company-name-error"></span>
+        </div>
+        <div class="td-field" data-field="credit_code" id="field-credit-code">
+          <label for="company-credit-code">统一社会信用代码</label>
+          <input id="company-credit-code" data-testid="company-credit-code-input" name="credit_code" maxlength="18" />
+          <span class="td-error" data-testid="company-credit-code-error"></span>
+        </div>
+        <div class="td-field" data-field="industry_direction" id="field-industry">
+          <label for="company-industry">产业方向</label>
+          <select id="company-industry" data-testid="company-industry-select" name="industry_direction">
+            <option value="">请选择</option>
+            <option value="数字内容">数字内容</option>
+            <option value="智能制造">智能制造</option>
+            <option value="文旅创意">文旅创意</option>
+            <option value="跨境电商">跨境电商</option>
+          </select>
+          <span class="td-error" data-testid="company-industry-error"></span>
+        </div>
+        <div class="td-field" data-field="membership_tier" id="field-tier">
+          <label for="company-tier">会籍档位</label>
+          <select id="company-tier" data-testid="company-tier-select" name="membership_tier">
+            <option value="">请选择</option>
+            <option value="basic">基础会籍</option>
+            <option value="standard">标准会籍</option>
+            <option value="premium">高级会籍</option>
+            <option value="platinum">铂金会籍</option>
+          </select>
+          <span class="td-error" data-testid="company-tier-error"></span>
+        </div>
+        <div class="td-field" data-field="floor" id="field-floor">
+          <label for="company-floor">入驻楼层</label>
+          <input id="company-floor" data-testid="company-floor-input" name="floor" inputmode="numeric" />
+          <span class="td-error" data-testid="company-floor-error"></span>
+        </div>
+        <div class="td-toolbar">
+          <button class="primary" type="submit" data-testid="company-submit-button">保存</button>
+          <button type="button" data-testid="company-cancel-button" id="company-cancel">取消</button>
+          <span class="td-error" data-testid="company-form-error" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="/static/assets/api.js"></script>
+  <script>
+    var FIELD_OF = {
+      name: "company-name-error",
+      credit_code: "company-credit-code-error",
+      industry_direction: "company-industry-error",
+      membership_tier: "company-tier-error",
+      floor: "company-floor-error"
+    };
+
+    function clearErrors() {
+      Object.keys(FIELD_OF).forEach(function (field) {
+        var slot = CRM.byTestId(FIELD_OF[field]);
+        slot.textContent = "";
+        slot.closest(".td-field").classList.remove("invalid");
+      });
+      CRM.setText(CRM.byTestId("company-form-error"), "");
+    }
+
+    function showErrors(errors) {
+      errors.forEach(function (item) {
+        var testid = FIELD_OF[item.field];
+        if (!testid) { return; }
+        var slot = CRM.byTestId(testid);
+        slot.textContent = item.message;
+        slot.closest(".td-field").classList.add("invalid");
+      });
+    }
+
+    document.getElementById("company-cancel").addEventListener("click", function () {
+      window.location.assign("/crm/companies");
+    });
+
+    document.getElementById("company-form").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var form = event.currentTarget;
+      clearErrors();
+      try {
+        var created = await CRM.request("/api/crm/companies", {
+          method: "POST",
+          body: {
+            name: form.name.value.trim(),
+            credit_code: form.credit_code.value.trim(),
+            industry_direction: form.industry_direction.value,
+            membership_tier: form.membership_tier.value,
+            floor: form.floor.value.trim()
+          }
+        });
+        window.location.assign("/crm/companies/" + created.id);
+      } catch (error) {
+        var errors = CRM.fieldErrors(error);
+        if (errors.length) {
+          showErrors(errors);
+        } else {
+          CRM.setText(CRM.byTestId("company-form-error"), "保存失败，请稍后重试");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
